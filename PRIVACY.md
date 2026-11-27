@@ -27,3 +27,18 @@ Data stays in the app's Forge storage until the app is uninstalled. Atlassian de
 
 ## Contact
 Questions: adaoma2826@gmail.com
+
+## Security policy
+
+**Reporting a vulnerability.** Email adaoma2826@gmail.com with a description of the problem and steps to reproduce it. I will reply within 5 business days and fix confirmed issues in a new app version.
+
+**How the app protects data.**
+- All data stays in Atlassian's Forge platform. The app makes no calls to external servers and uses no third-party services or AI models.
+- The app only reads Jira work items that the signed-in user is allowed to see, using that user's own Jira permissions (`api.asUser()`). Its only write is the Recount button, which updates an original estimate as the user who clicked it.
+- No passwords, API tokens or other shared secrets are required from users. Installation uses the standard Atlassian consent flow.
+- Input values are validated, and Jira query text is quoted, to prevent injection.
+- Errors are logged without personal data.
+
+**Access control.** Only the app owner can deploy new versions, through the Forge CLI and the Atlassian developer console, which are protected by the owner's Atlassian account and two-factor authentication.
+
+**Compliance.** Estimate Guard has no compliance certifications and has not completed a CAIQ Lite questionnaire. Its security scope is limited to the data described above.
