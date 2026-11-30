@@ -1,68 +1,71 @@
-# Demo video script (target: 3 to 3.5 minutes, limit 5)
+# Estimate Guard for Jira: demo video script (about 3 minutes)
 
-## Before you record (one time, about 15 minutes)
-
-Record on **mbatab14b.atlassian.net**. It runs the production version, so there is no "Dev" badge.
-
-1. **Add the gate there:** Space settings > Work types > Task > Edit workflow > click In Progress > Add rule > "Estimate Guard - estimate is evidence-backed" > Update workflow.
-2. **Rehearse once, off camera:** create a backend ticket with a 2h estimate, open the panel, Recount, log time, move it to Done. Then the Receipts table already shows a "warned, right" row for the recording.
-3. **Clean the screen:** click "Accept all" on the cookie banner, close other tabs, hide the bookmarks bar (Ctrl+Shift+B), zoom the browser to 110% (Ctrl and +), mute notifications (Windows: Focus / Do not disturb).
-4. **Recording tool:** press Win+G (Xbox Game Bar) and use the record button, or use OBS. Trim the result in Clipchamp (built into Windows).
-5. Practise saying the lines out loud twice. Speak slowly. It is fine to record each scene separately and join them.
+Target length: 3:00. Hard limit: 5:00.
+Record on the demo site with the app installed and the gate added to the In Progress transition.
 
 ---
 
-## Scene 1: the problem (0:00 to 0:25)
-**Screen:** the Board in My Kanban Space.
+## Before recording (one time)
 
-**Say:**
-"Software teams underestimate the same work again and again. A three-hour backend ticket takes eight. The sprint slips, and nobody notices that it happened the last ten times too. Jira already has the evidence: every finished ticket has an estimate and the time actually spent. Estimate Guard puts that evidence in front of you before you make the same mistake."
+1. Space settings > Work types > Task > Edit workflow > select In Progress > Add rule > "Estimate Guard - estimate is evidence-backed" > Update workflow.
+2. Load demo history on an empty space, or use a space that already has finished tickets with estimates and logged time.
+3. Close other tabs, hide bookmarks, zoom the browser to 110%, turn on Do Not Disturb.
+4. Record with Win+G or OBS. Speak slowly. Re-record any scene that goes wrong and join the clips.
 
-## Scene 2: the dashboard (0:25 to 0:55)
-**Screen:** click the **Estimate Guard** tab. Point the mouse at the backend row, then frontend, then the four boxes.
+---
 
-**Say:**
-"This is the project's history, calculated live from Jira. For every label and issue type it compares the estimate with the real time. Backend work takes about two and a half times what we plan. Frontend is accurate. These boxes show the unplanned hours, and how often the app's own warnings turned out right."
+## 0:00 to 0:20: the problem
 
-## Scene 3: the warning (0:55 to 1:35)
-**Screen:** click Create. Summary `Rate limiter middleware`, label `backend`, Create. Open it, set Original estimate `2h`. Click the Estimate Guard icon under the title. Scroll slowly through the red panel. Click one of the listed tickets to show it is real, then come back.
+**Screen:** Jira board.
 
-**Say:**
-"Now I plan a new backend ticket and say two hours. Estimate Guard checks similar finished tickets in this project. It warns me, suggests a realistic estimate, and shows exactly which tickets it is based on. These are real tickets I can open, not made-up numbers."
+> Software teams underestimate the same kind of work again and again. A ticket planned at three hours takes eight, the sprint slips, and nobody connects it to the last ten times it happened. Jira already holds the evidence, the estimate and the time logged. It just never shows them to you while you are estimating.
 
-## Scene 4: the gate (1:35 to 2:10)
-**Screen:** close the ticket. On the Board, drag it from To Do to In Progress. Let the red refusal message sit on screen for 3 seconds.
+## 0:20 to 0:40: what Estimate Guard is
 
-**Say:**
-"And if I ignore the warning and try to start anyway, the board refuses. The message names the tickets that prove two hours is not realistic. A team can override this with a label, and that decision is graded too."
+**Screen:** title card "Estimate Guard for Jira", then the Estimate Guard tab in the space.
 
-## Scene 5: the fix (2:10 to 2:35)
-**Screen:** open the ticket, click **Recount** in the panel. Show the panel turn green and the estimate change. Close, drag to In Progress again: it moves.
+> Estimate Guard is a Forge app. It reads your team's finished tickets, compares each estimate with the time really spent, and uses that history to check new estimates. It does this inside Jira, with no outside AI service and no paid API.
 
-**Say:**
-"One click fixes the estimate. The panel turns green, and now the work can start. The warning didn't just nag. It changed the plan."
+## 0:40 to 1:10: the accuracy page
 
-## Scene 6: proof (2:35 to 3:05)
-**Screen:** Estimate Guard tab, scroll to Receipts. Point at the "warned, right" row.
+**Screen:** click the Estimate Guard tab. Point at the four boxes, then the "Where we underestimate" table.
 
-**Say:**
-"When a ticket is done, Estimate Guard records what was planned, what really happened, and what it had said beforehand. This ticket was warned, and the warning was right. Over time the team sees exactly how far to trust it."
+> This page compares plan with reality for every label and issue type. Backend work here runs about two and a half times its estimate. Frontend is accurate. The boxes show the unplanned hours, the share of our warnings that were right, and the silent overruns we missed.
 
-## Scene 7: any team can try it (3:05 to 3:20)
-**Screen:** optional. A new, empty space showing the "Load demo history" button. Click it, wait, show the filled dashboard.
+## 1:10 to 1:50: the warning
 
-**Say:**
-"On a brand-new site, one click loads a demo history, so anyone can try it in a minute."
+**Screen:** Create a ticket: summary "Rate limiter middleware", label backend, Original estimate 2h. Open it. Click the Estimate Guard icon. Click one of the tickets listed under "Why we say so".
 
-## Scene 8: close (3:20 to 3:35)
-**Screen:** the dashboard.
+> Now I plan a new backend ticket and estimate two hours. The panel finds similar finished tickets by label, issue type, and wording. It says the plan should be nearer six to nine hours, and it lists the tickets it used. Each one is a real Jira link, so anyone can check the numbers.
 
-**Say:**
-"Estimate Guard is built on Forge, runs entirely inside Jira, reads only what each user is allowed to see, and uses no external AI. It turns your team's own history into a decision before the work starts. Estimate Guard: stop making the same bad estimate twice."
+## 1:50 to 2:10: the gate
+
+**Screen:** close the ticket. On the board, drag it from To Do to In Progress. Hold the red message on screen for three seconds.
+
+> If I ignore the warning and try to start, the board refuses. The message names the tickets and gives the minimum estimate. The gate only blocks on strong evidence: at least four comparable tickets, logged time, and a severe overrun. If anything fails, the move goes through, so a bug in the app can never lock a team out of its board.
+
+## 2:10 to 2:30: the fix
+
+**Screen:** open the panel, click Recount. Show the estimate field change and the panel turn green. Drag the ticket to In Progress again. It moves.
+
+> One click updates the Original estimate, as me, so the change shows in the ticket history. The gate opens because the estimate now matches the evidence. If the team knows better, they can add the label estimate-override to start anyway, and that choice gets graded too.
+
+## 2:30 to 2:50: proof
+
+**Screen:** move the ticket to Done. Show the receipt comment on the ticket. Go back to the Estimate Guard tab and point at the Receipts table, row marked "warned, right".
+
+> When the ticket reaches Done, Estimate Guard posts a receipt. It records what we planned, what actually happened, and whether we had warned. The project page grades every warning this way, so the team can see how far to trust it.
+
+## 2:50 to 3:00: close
+
+**Screen:** Estimate Guard tab, or a closing card.
+
+> Estimate Guard for Jira. It turns your team's own history into a warning before the work starts, and it checks itself afterwards.
 
 ---
 
 ## After recording
-1. Upload to YouTube. Set visibility to **Public** (not Unlisted).
-2. Title: `Estimate Guard for Jira - Codegeist 2026`
-3. Paste the YouTube link into `submission/DEVPOST.md` and into the Devpost form.
+
+1. Upload to YouTube as **Public**.
+2. Title: "Estimate Guard for Jira - Codegeist 2026".
+3. Paste the link into `submission/DEVPOST.md` and the Devpost form.
